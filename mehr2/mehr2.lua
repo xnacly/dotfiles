@@ -7,7 +7,6 @@ MEHR2 = {
             packages = {
                 "git",
                 "fish",
-                "eza",
                 "imagemagick",
                 "firefox",
                 "flameshot",
@@ -54,10 +53,35 @@ MEHR2 = {
 
                 "tree-sitter",
                 "tree-sitter-cli",
+                "neovim",
             },
         },
         -- list all packages to be installed with the cargo provider
-        { name = "cargo", packages = { "bat", "ripgrep" } },
+        { name = "cargo", packages = { "bat", "ripgrep", "eza" } },
+        -- packages installed via brew, mainly for macOS. On machines without brew
+        -- this provider is skipped automatically; on Arch the equivalents are
+        -- installed by the pacman provider above (hence the duplicates).
+        -- bat/ripgrep are intentionally omitted here since cargo already owns them
+        -- and cargo runs on macOS too.
+        {
+            name = "brew",
+            packages = {
+                -- fish is installed from the official prebuilt macOS .pkg instead of
+                -- brew: in a custom (non /usr/local) prefix brew has to build fish's
+                -- rust/llvm/python deps from source, which takes hours.
+                "git",
+                "gh",          -- github-cli on pacman
+                "go",
+                "rustup",
+                "hugo",
+                "tree-sitter", -- brew's formula bundles the CLI (tree-sitter-cli)
+                "curl",
+                "imagemagick",
+                "yazi",
+                "ghostty",     -- cask; `brew install ghostty` resolves it
+                "neovim",
+            },
+        },
         -- scratch runs these IF the scratch.identifier is not in the lock file
         {
             name = "scratch",
@@ -85,6 +109,16 @@ MEHR2 = {
                     needs = { "sway" },
                     script = [[
                         chmod +x ~/.config/sway/start
+                    ]]
+                },
+                {
+                    -- configure the global git identity and credential storage
+                    identifier = "git-credentials",
+                    needs = { "git" },
+                    script = [[
+                        git config --global user.name "xnacly"
+                        git config --global user.email "47723417+xnacly@users.noreply.github.com"
+                        git config --global credential.helper store
                     ]]
                 }
             },
