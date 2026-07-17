@@ -23,3 +23,4 @@ else
 fi
 
 pkill -RTMIN+10 i3blocks 2>/dev/null || true
+pkill -RTMIN+10 waybar 2>/dev/null || true

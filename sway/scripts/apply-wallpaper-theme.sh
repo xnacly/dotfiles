@@ -98,7 +98,16 @@ color13=$(normalize_color "$color13")
 color14=$(normalize_color "$color14")
 color15=$(normalize_color "$color15")
 
+if [ "$mode" = "light" ]; then
+    focus_ring=$color4
+    focus_text=$background
+else
+    focus_ring=$color12
+    focus_text=$background
+fi
+
 sway_config="$HOME/.config/sway/wal.conf"
+waybar_colors="$HOME/.config/waybar/wal.css"
 lock_script="$HOME/.config/sway/scripts/lock.sh"
 mako_config="$HOME/.config/mako/config"
 zellij_theme="$HOME/.config/zellij/themes/wal.kdl"
@@ -133,10 +142,44 @@ set \$surface2 $color8
 set \$surface1 $color7
 set \$surface0 $color0
 set \$base $background
+set \$bar_bg #00000000
+set \$focus_ring $focus_ring
+set \$focus_text $focus_text
 set \$mantle $color0
 set \$crust $color0
 
 output * bg "$wallpaper" fill
+EOF
+
+mkdir -p "$(dirname "$waybar_colors")"
+cat > "$waybar_colors" <<EOF
+@define-color rosewater $color15;
+@define-color flamingo $color13;
+@define-color pink $color13;
+@define-color mauve $color5;
+@define-color red $color1;
+@define-color maroon $color9;
+@define-color peach $color3;
+@define-color yellow $color11;
+@define-color green $color2;
+@define-color teal $color6;
+@define-color sky $color14;
+@define-color sapphire $color6;
+@define-color blue $color4;
+@define-color lavender $color12;
+@define-color text $foreground;
+@define-color subtext1 $color15;
+@define-color subtext0 $color7;
+@define-color overlay2 $color8;
+@define-color overlay1 $color8;
+@define-color overlay0 $color8;
+@define-color surface2 $color8;
+@define-color surface1 $color7;
+@define-color surface0 $color0;
+@define-color base $background;
+@define-color bar_bg rgba(0, 0, 0, 0);
+@define-color mantle $color0;
+@define-color crust $color0;
 EOF
 
 cat > "$lock_script" <<EOF
@@ -273,6 +316,7 @@ cat > "$nvim_colors" <<EOF
 EOF
 
 swaymsg output '*' bg "$wallpaper" fill >/dev/null 2>&1 || true
+pkill -SIGUSR2 waybar >/dev/null 2>&1 || true
 
 if [ "$reload" -eq 1 ]; then
     swaymsg reload >/dev/null 2>&1 || true

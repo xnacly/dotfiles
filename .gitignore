@@ -1,6 +1,8 @@
 *
 !.gitignore
 !Readme.md
+!bin/
+!bin/**
 !environment.d/
 !environment.d/**
 !fish/
@@ -27,6 +29,7 @@
 !zellij/**
 !fuzzel/
 !fuzzel/**
+!waybar/**
 fish/fish_variables
 fish/fish_history
 mehr2/mehr2_lock.json

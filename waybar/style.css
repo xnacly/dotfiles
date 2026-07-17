@@ -1,0 +1,74 @@
+@import "wal.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "Maple Mono NF", monospace;
+    font-size: 14pt;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bar_bg;
+    color: @text;
+}
+
+#workspaces,
+#mode,
+#window,
+#custom-network,
+#custom-uptime,
+#custom-memory,
+#custom-weather,
+#custom-volume,
+#custom-battery,
+#custom-date,
+#tray {
+    background: transparent;
+    color: @text;
+}
+
+#workspaces button {
+    background: @bar_bg;
+    color: @text;
+    margin: 0;
+    padding: 0 8px;
+}
+
+#workspaces button.focused,
+#workspaces button.active,
+#workspaces button.visible {
+    background: @surface2;
+    color: @text;
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @crust;
+}
+
+#mode {
+    background: @surface2;
+    color: @text;
+    padding: 0 8px;
+}
+
+#window {
+    padding: 0 16px;
+}
+
+#custom-network,
+#custom-uptime,
+#custom-memory,
+#custom-weather,
+#custom-volume,
+#custom-battery,
+#custom-date,
+#tray {
+    padding: 0 5px;
+}
+
+#tray menu {
+    background: @base;
+    color: @text;
+}

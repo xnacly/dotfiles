@@ -39,9 +39,10 @@ set $gaps 0
 set $mod Mod4
 set $alt Mod1
 
-default_border pixel 3
+default_border pixel 4
 title_align center
-hide_edge_borders smart
+hide_edge_borders none
+smart_borders on
 focus_follows_mouse no
 floating_modifier $mod
 gaps inner $gaps
@@ -80,7 +81,7 @@ bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+space floating toggle
 bindsym $mod+t layout tabbed
 bindsym $mod+s layout toggle split
-bindsym $mod+v bar mode toggle
+bindsym $mod+v exec pkill -SIGUSR1 waybar
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+c reload
@@ -158,35 +159,17 @@ for_window [window_type="menu"] floating enable
 for_window [all] opacity 0.96
 
 # target                 title     bg    text   indicator  border
-client.focused           $surface2 $base $text  $surface2  $surface2
+client.focused           $focus_ring $focus_ring $focus_text $focus_ring $focus_ring
 client.focused_inactive  $overlay0 $base $text  $rosewater $overlay0
 client.unfocused         $overlay0 $base $text  $rosewater $mantle
 client.urgent            $peach    $base $peach $overlay0  $peach
 client.placeholder       $overlay0 $base $text  $overlay0  $overlay0
 client.background        $base
 
-bar {
-    bindsym button1 nop
-    status_command i3blocks
-    position top
-    strip_workspace_numbers yes
-    colors {
-        background         $base
-        statusline         $text
-        focused_statusline $text
-        focused_separator  $base
-
-        # target           border bg        text
-        focused_workspace  $base  $surface2 $text
-        active_workspace   $base  $surface2 $text
-        inactive_workspace $base  $base     $text
-        urgent_workspace   $base  $red      $crust
-    }
-}
-
 exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway XDG_SESSION_TYPE=wayland
 exec --no-startup-id systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE
 exec --no-startup-id /usr/lib/xdg-desktop-portal -r
+exec_always --no-startup-id sh -c 'pkill -x waybar 2>/dev/null; waybar'
 exec_always --no-startup-id ~/.config/sway/scripts/kanshi.sh
 exec --no-startup-id nm-applet --indicator
 exec --no-startup-id swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep '~/.config/sway/scripts/lock.sh'
