@@ -20,7 +20,7 @@ vim.keymap.set('c', '<tab>', '<C-z>', { silent = false })
 
 
 -- toggle the nvim tree sidebar
-map("n", "<C-b>", ":NvimTreeFindFileToggle<CR>", { silent = true })
+map("n", "<leader>b", ":NvimTreeFindFileToggle<CR>", { silent = true })
 
 -- move visual selection down
 map("v", "J", ":m '>+1<CR>gv=gv")

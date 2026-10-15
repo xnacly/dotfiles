@@ -62,7 +62,8 @@ bindsym $alt+space exec "makoctl dismiss"
 bindsym $mod+space focus mode_toggle
 bindsym $mod+c exec $term --working-directory="$HOME/.config/sway/"
 bindsym $mod+b exec $browser
-bindsym $mod+shift+s exec grim -g "$(slurp)" - | wl-copy --type image/png
+bindsym $mod+v exec klemmbrett ui
+bindsym $mod+shift+s exec "flameshot gui"
 bindsym $mod+e exec "thunar"
 bindsym $mod+n exec "nm-connection-editor"
 bindsym $mod+d exec "rofi -show drun"
@@ -81,13 +82,14 @@ bindsym $mod+f fullscreen toggle
 bindsym $mod+Shift+space floating toggle
 bindsym $mod+t layout tabbed
 bindsym $mod+s layout toggle split
-bindsym $mod+v exec pkill -SIGUSR1 waybar
+bindsym $mod+Shift+v exec pkill -SIGUSR1 waybar
 bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec "swaynag -t warning -m 'Exit Sway and end this Wayland session?' -B 'Yes, exit Sway' 'swaymsg exit'"
 bindsym $mod+$alt+l exec ~/.config/sway/scripts/lock.sh
+bindsym $mod+$alt+e exec "rofimoji --action copy --skin-tone neutral"
 
 bindsym XF86AudioPlay exec playerctl play-pause
 bindsym XF86AudioNext exec playerctl next
@@ -177,4 +179,5 @@ exec_always --no-startup-id "playerctld daemon"
 exec --no-startup-id "spotify"
 exec --no-startup-id "discord"
 exec --no-startup-id "thunar --daemon"
+exec --no-startup-id "klemmbrett daemon"
 exec --no-startup-id "/usr/lib/xfce-polkit/xfce-polkit"
