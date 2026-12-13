@@ -1,0 +1,13 @@
+# comfyputer: desktop, ASUS VP249 (outputs handled by kanshi.comfyputer.conf).
+set $font_size 14
+set $bar_font_size 12
+set $bar_height 0
+set $gaps 0
+set $border_width 3
+set $floating_max_width 0
+set $floating_max_height 0
+set $idle_lock_timeout 300
+set $idle_screen_timeout 600
+
+exec --no-startup-id "spotify"
+exec --no-startup-id "discord"

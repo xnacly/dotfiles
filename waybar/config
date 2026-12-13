@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 28,
+    "height": 12,
     "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
@@ -34,17 +34,17 @@
     },
     "custom/network": {
         "exec": "nmcli -t -f NAME,TYPE connection show --active 2>/dev/null | awk -F: '$2 != \"loopback\" { print $1; found=1; exit } END { if (!found) print \"offline\" }'",
-        "interval": 30,
+        "interval": 120,
         "return-type": "text"
     },
     "custom/uptime": {
         "exec": "uptime -p",
-        "interval": 60,
+        "interval": 600,
         "return-type": "text"
     },
     "custom/memory": {
         "exec": "free -m | awk '/^Mem:/ { print $3 \"mb\" }'",
-        "interval": 10,
+        "interval": 120,
         "return-type": "text"
     },
     "custom/weather": {
@@ -63,7 +63,7 @@
     },
     "custom/battery": {
         "exec": "acpi -b | awk -F'[,:%]' '{ gsub(/^ +/, \"\", $2); gsub(/^ +/, \"\", $3); print $2 \" \" $3 \"%\" }'",
-        "interval": 60,
+        "interval": 120,
         "return-type": "text"
     },
     "custom/date": {

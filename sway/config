@@ -36,10 +36,20 @@ set $term ghostty
 set $font Maple Mono NF
 set $font_size 14
 set $gaps 0
+set $border_width 4
+set $floating_max_width 0
+set $floating_max_height 0
+set $idle_lock_timeout 300
+set $idle_screen_timeout 600
 set $mod Mod4
 set $alt Mod1
 
-default_border pixel 4
+# Per-machine overrides. hosts/current is a gitignored symlink to
+# hosts/<hostname> (or hosts/default), refreshed by ~/.config/sway/start.
+include ~/.config/sway/hosts/current
+
+default_border pixel $border_width
+floating_maximum_size $floating_max_width x $floating_max_height
 title_align center
 hide_edge_borders none
 smart_borders on
@@ -88,7 +98,6 @@ bindsym $mod+minus scratchpad show
 bindsym $mod+Shift+c reload
 bindsym $mod+Shift+r reload
 bindsym $mod+Shift+e exec "swaynag -t warning -m 'Exit Sway and end this Wayland session?' -B 'Yes, exit Sway' 'swaymsg exit'"
-bindsym $mod+$alt+l exec ~/.config/sway/scripts/lock.sh
 bindsym $mod+$alt+e exec "rofimoji --action copy --skin-tone neutral"
 
 bindsym XF86AudioPlay exec playerctl play-pause
@@ -158,7 +167,6 @@ for_window [window_role="task_dialog"] floating enable
 for_window [window_role="Preferences"] floating enable
 for_window [window_type="dialog"] floating enable
 for_window [window_type="menu"] floating enable
-for_window [all] opacity 0.96
 
 # target                 title     bg    text   indicator  border
 client.focused           $focus_ring $focus_ring $focus_text $focus_ring $focus_ring
@@ -174,10 +182,15 @@ exec --no-startup-id /usr/lib/xdg-desktop-portal -r
 exec_always --no-startup-id sh -c 'pkill -x waybar 2>/dev/null; waybar'
 exec_always --no-startup-id ~/.config/sway/scripts/kanshi.sh
 exec --no-startup-id nm-applet --indicator
-exec --no-startup-id swayidle -w timeout 300 '~/.config/sway/scripts/lock.sh' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep '~/.config/sway/scripts/lock.sh'
 exec_always --no-startup-id "playerctld daemon"
-exec --no-startup-id "spotify"
-exec --no-startup-id "discord"
 exec --no-startup-id "thunar --daemon"
 exec --no-startup-id "klemmbrett daemon"
 exec --no-startup-id "/usr/lib/xfce-polkit/xfce-polkit"
+# Host-specific autostarts (spotify, discord, ...) live in hosts/<hostname>.
+
+# Idle: lock, then display off; timeouts come from the host profile.
+exec swayidle -w \
+    timeout $idle_lock_timeout '~/.config/sway/scripts/lock.sh' \
+    timeout $idle_screen_timeout 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' \
+    before-sleep '~/.config/sway/scripts/lock.sh'

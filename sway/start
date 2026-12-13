@@ -1,3 +1,13 @@
 #!/usr/bin/env sh
 export ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# Point hosts/current at this machine's profile (falls back to hosts/default).
+hosts="$HOME/.config/sway/hosts"
+host="$(cat /etc/hostname 2>/dev/null)"
+if [ -n "$host" ] && [ -f "$hosts/$host" ]; then
+    ln -sfn "$host" "$hosts/current"
+else
+    ln -sfn default "$hosts/current"
+fi
+
 exec sway --unsupported-gpu -c ~/.config/sway/config

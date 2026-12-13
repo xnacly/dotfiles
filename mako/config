@@ -17,11 +17,11 @@ default-timeout=5000
 ignore-timeout=0
 max-visible=5
 
-background-color=#1f0d0d
-text-color=#c7c2c2
-border-color=#715c5c
-progress-color=over #DD8C53
+background-color=#101b27
+text-color=#c3c6c9
+border-color=#5f6975
+progress-color=over #446E8B
 
 [urgency=critical]
 default-timeout=0
-border-color=#DA5D27
+border-color=#C14E4F

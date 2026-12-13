@@ -10,6 +10,7 @@
 ### set configs ###
 export EDITOR="nvim"
 export VISUAL="nvim"
+export OLLAMA_API_KEY="owui_Gi1dZuEEdDhK1yrtPFswjcHXhGhUUVQUIpZBn6py1MY"
 set -g fish_key_bindings fish_vi_key_bindings
 
 ### Path extras ###

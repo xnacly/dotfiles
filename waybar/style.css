@@ -4,7 +4,7 @@
     border: none;
     border-radius: 0;
     font-family: "Maple Mono NF", monospace;
-    font-size: 14pt;
+    font-size: 8pt;
     min-height: 0;
 }
 
@@ -32,7 +32,7 @@ window#waybar {
     background: @bar_bg;
     color: @text;
     margin: 0;
-    padding: 0 8px;
+    padding: 0 2px;
 }
 
 #workspaces button.focused,

@@ -7,6 +7,8 @@
 !environment.d/**
 !fish/
 !fish/**
+!foot/
+!foot/**
 !ghostty/
 !ghostty/**
 !i3blocks/
@@ -21,6 +23,7 @@
 !nvim/**
 !sway/
 !sway/**
+sway/hosts/current
 !wallpapers/
 !wallpapers/**
 !zathura/
@@ -29,6 +32,7 @@
 !zellij/**
 !fuzzel/
 !fuzzel/**
+!waybar/
 !waybar/**
 fish/fish_variables
 fish/fish_history

@@ -1,0 +1,2 @@
+# Fallback for machines without their own hosts/<hostname> file.
+# Uses the defaults set in ../config; outputs are handled by kanshi.

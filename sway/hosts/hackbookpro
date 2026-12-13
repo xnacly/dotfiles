@@ -1,0 +1,13 @@
+# hackbookpro: MacBookPro9,2 (2012), 13" 1280x800 LVDS-1 panel.
+set $term foot
+set $font_size 12
+set $bar_font_size 10
+set $bar_height 18
+set $gaps 0
+set $border_width 1
+set $floating_max_width 900
+set $floating_max_height 620
+set $idle_lock_timeout 180
+set $idle_screen_timeout 300
+
+exec --no-startup-id ~/.config/sway/scripts/hackbookpro-power.sh
